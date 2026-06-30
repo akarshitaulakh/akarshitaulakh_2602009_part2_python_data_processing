@@ -1,398 +1,372 @@
-# PART 3: Spreadsheet Data Cleaning, Pivot Analysis, and Dashboard
+# Python Data Processing Without Pandas
 
-**Student Name:** Akarshit Aulakh  
+## Student Details
+
+**Student Name:** Akarshit Aulakh
 **Student ID:** 2602009
 
----
+## Assignment Title
 
-# Problem Summary
+Part 2: Python Data Processing Without Pandas
 
-The objective of this project is to clean, analyze, and visualize business datasets using spreadsheet tools to help stakeholders understand revenue performance, customer behavior, product performance, and operational efficiency.
+## Problem Summary
 
----
+This project is a Python data-processing pipeline for a business order dataset. The program reads raw CSV files, cleans the data, rejects invalid records, creates a cleaned orders dataset, and generates a business summary report.
 
-# Dataset Overview
+The project does not use pandas. It uses core Python concepts such as lists, dictionaries, loops, functions, file handling, exception handling, and the built-in `csv` module.
 
-Three datasets were provided:
+## Dataset Description
 
-1. **customers_raw.xlsx**
-2. **orders_raw.xlsx**
-3. **products_raw.xlsx**
+The project uses two input CSV files stored inside the `data/` folder.
 
-## 1. Customers Dataset
+### raw_orders.csv
 
-| Column | Description |
-|---------|-------------|
-| customer_id | Unique customer identifier (e.g., CUST001) |
-| customer_name | Customer's full name |
-| city | Customer's city |
-| region | North, South, East, or West |
-| segment | Standard, Premium, or Enterprise |
-| signup_date | Date the customer signed up |
-| email | Registered email address |
-| phone | Contact number |
+This file contains raw business order records. It includes at least 60 rows and the following columns:
 
----
+```text
+order_id
+customer_id
+customer_name
+city
+product_id
+quantity
+unit_price
+order_status
+payment_method
+order_date
+```
 
-## 2. Orders Dataset
+### product_master.csv
 
-| Column | Description |
-|---------|-------------|
-| order_id | Unique order identifier (e.g., ORD0001) |
-| customer_id | Foreign key referencing Customers |
-| product_id | Foreign key referencing Products |
-| order_date | Date of the order |
-| quantity | Quantity purchased |
-| unit_price | Selling price charged for the order |
-| order_status | Completed, Cancelled, Returned, or Pending |
-| payment_method | COD, UPI, Credit Card, Debit Card, Net Banking, or Wallet |
-| delivery_city | Delivery destination |
+This file contains product reference data. It includes at least 10 products and the following columns:
 
----
+```text
+product_id
+product_name
+category
+standard_price
+```
 
-## 3. Products Dataset
+The `product_master.csv` file is used to check whether product IDs are valid and whether the unit price in the order file matches the standard product price.
 
-| Column | Description |
-|---------|-------------|
-| product_id | Unique product identifier (e.g., P001) |
-| product_name | Product name |
-| category | Electronics, Furniture, Office Supplies, etc. |
-| unit_price | Selling price |
-| cost_price | Cost price |
+## File Structure
 
----
+```text
+akarshitaulakh_2602009_part2_python_data_processing/
+│
+├── README.md
+├── main.py
+├── src/
+│   ├── __init__.py
+│   ├── loader.py
+│   ├── cleaner.py
+│   ├── analyzer.py
+│   └── reporter.py
+├── data/
+│   ├── raw_orders.csv
+│   └── product_master.csv
+├── outputs/
+│   ├── cleaned_orders.csv
+│   ├── rejected_records.csv
+│   ├── summary_report.txt
+│   └── screenshots/
+└── tests/
+    └── test_cases.md
+```
 
-# Relationship Between the Datasets
+## File Explanation
 
-The **Orders** table serves as the primary table.
+### main.py
 
-- Each order references a customer through **customer_id**.
-- Each order references a product through **product_id**.
-- The **Customers** and **Products** tables act as lookup tables for the Orders dataset.
+This file starts the program. It calls the `load()` function from `src/__init__.py`.
 
----
+### src/**init**.py
 
-# Raw Data Issues Identified
+This file controls the full pipeline. It loads the data, cleans and validates the orders, creates the business summary, and saves the output files.
 
-The following data quality issues were identified during the initial inspection:
+### src/loader.py
 
-1. Duplicate unique IDs
-2. Missing values
-3. Outliers
-4. Inconsistent date formats
-5. Inconsistent city names
-6. Inconsistent region names
-7. Inconsistent order status values
-8. Inconsistent payment methods
-9. Inconsistent product categories
-10. Capitalization errors
-11. Invalid or incorrect values
+This file reads the CSV files from the `data/` folder using the built-in `csv` module. It returns the data as lists of dictionaries.
 
----
+### src/cleaner.py
 
-# Data Cleaning Approach
+This file cleans and validates the raw order records. It trims spaces, fixes casing, standardizes values, checks duplicate order IDs, validates quantities, validates dates, checks product IDs, checks prices, calculates total amount, and separates valid and rejected records.
 
-## 1. Identity and Referential Integrity
+### src/analyzer.py
 
-- Each **customer_id**, **order_id**, and **product_id** must be unique. Duplicate IDs were corrected by assigning new unique identifiers while maintaining data integrity.
-- Every order must reference an existing **customer_id** and **product_id**. Therefore, orders referencing invalid IDs (e.g., `CUST999` or `P999`) were removed.
+This file creates the business summary using the cleaned and rejected data. It calculates revenue totals, revenue by category, revenue by city, payment method counts, top customers, highest selling product, highest revenue category, and rejection reason counts.
 
----
+### src/reporter.py
 
-## 2. Data Standardization
+This file writes the output files into the `outputs/` folder.
 
-### Date Format
+### data/raw_orders.csv
 
-- All dates were standardized to the **YYYY-MM-DD** format.
-- Invalid dates (e.g., `31/02/2024`) were removed and Invalid formats were corrected wherever possible.
+This file contains the intentionally messy raw order data.
 
-### City Names
+### data/product_master.csv
 
-City names were standardized using commonly accepted spellings.
+This file contains valid product information and standard prices.
 
-Examples:
+### outputs/cleaned_orders.csv
 
-- bangalore → Bengaluru
-- bombay → Mumbai
-- Hyd → Hyderabad
+This file contains only valid cleaned order records.
 
-### Region
+### outputs/rejected_records.csv
 
-Regions were standardized to one of the following values:
+This file contains invalid records and their rejection reasons.
 
-- North
-- South
-- East
-- West
+### outputs/summary_report.txt
 
-Examples:
+This file contains the business summary report.
 
-- south zone → South
-- W → West
+### outputs/screenshots/
 
-### Customer Segment
+This folder contains screenshots of the program running and generated outputs.
 
-Customer segments were standardized to:
+### tests/test_cases.md
 
-- Standard
-- Premium
-- Enterprise
+This file contains manual test cases for checking the project.
+
+## How to Run the Project
+
+1. Open the project folder in VS Code or another editor.
+2. Open the terminal inside the project folder.
+3. Make sure the following files are present:
+
+```text
+data/raw_orders.csv
+data/product_master.csv
+```
+
+1. Run the program using:
+
+```bash
+python main.py
+```
+
+1. After the program runs successfully, check the `outputs/` folder.
+
+The program will generate:
+
+```text
+outputs/cleaned_orders.csv
+outputs/rejected_records.csv
+outputs/summary_report.txt
+```
+
+## Intentionally Added Data Quality Issues
+
+The raw dataset intentionally includes data quality issues so that the cleaning pipeline can detect and handle them.
+
+The following issues were added:
+
+1. Duplicate order IDs
+2. Missing customer names
+3. Missing city values
+4. Inconsistent city spellings, such as `Banglore`, `Bombay`, and `Calcutta`
+5. Extra spaces before and after values
+6. Incorrect casing in names, cities, order statuses, and payment methods
+7. Quantity as `0`
+8. Negative quantity
+9. Unit price mismatch with product master
+10. Invalid order status
+11. Invalid payment method
+12. Invalid date format
+13. Invalid product ID
+14. Invalid unit price values
+
+## Cleaning Rules Applied
+
+The following cleaning rules are applied:
+
+1. Extra spaces are removed from values.
+2. Customer names are converted to title case.
+3. City names are converted to title case.
+4. Common city spelling issues are corrected:
+   - `Banglore` is changed to `Bengaluru`
+   - `Bombay` is changed to `Mumbai`
+   - `Calcutta` is changed to `Kolkata`
+5. Product IDs are converted to uppercase.
+6. Order status values are standardized to title case.
+7. Payment method values are standardized to title case.
+8. Unit prices are formatted to two decimal places.
+9. Total amount is calculated for valid records.
+10. Product name and category are added from the product master file.
+
+## Rejection Rules Applied
+
+A record is rejected if it contains one or more major data quality issues.
+
+The rejection rules include:
+
+1. Duplicate order ID
+2. Missing customer name
+3. Missing city
+4. Invalid product ID
+5. Quantity less than or equal to 0
+6. Quantity that cannot be converted to a number
+7. Invalid unit price
+8. Unit price mismatch with product master
+9. Invalid order status
+10. Invalid payment method
+11. Invalid date format
+
+If a record has multiple problems, all major rejection reasons are saved in the `rejection_reasons` column.
 
 Example:
 
-- ENTERPRISE → Enterprise
+```text
+Missing customer name; Invalid quantity; Invalid date format
+```
 
-### Order Status
+## Output Files
 
-Order status values were standardized to:
+### cleaned_orders.csv
 
-- Completed
-- Cancelled
-- Returned
-- Pending
+The cleaned file contains valid records only.
 
-Examples:
+It includes the following columns:
 
-- Delivered → Completed
-- Done → Completed
-- Return → Returned
+```text
+order_id
+customer_id
+customer_name
+city
+product_id
+product_name
+category
+quantity
+unit_price
+total_amount
+order_status
+payment_method
+order_date
+```
 
-### Payment Method
+### rejected_records.csv
 
-Accepted payment methods:
+The rejected file contains invalid records and the reason for rejection.
 
-- COD
-- UPI
-- Credit Card
-- Debit Card
-- Net Banking
-- Wallet
+It includes all cleaned fields plus:
 
-Orders containing unsupported payment methods (e.g., Bitcoin) were removed.
+```text
+rejection_reasons
+```
 
-### Email Validation
+### summary_report.txt
 
-- Email addresses were validated against the standard `name@example.com` format.
-- Missing or invalid email addresses were corrected wherever possible.
+The summary report includes:
 
----
+1. Total raw records
+2. Total cleaned records
+3. Total rejected records
+4. Total revenue from completed orders
+5. Revenue by category
+6. Revenue by city
+7. Number of orders by payment method
+8. Top 3 customers by total spend
+9. Product with highest quantity sold
+10. Category with highest revenue
+11. Count of rejected records by rejection reason
+12. Business insights written in plain English
 
-## 3. Data Validation
+## Business Summary Calculations
 
-### Quantity
+### Total Revenue from Completed Orders
 
-- Quantity must be a positive whole number greater than zero.
-- Negative values and text values (e.g., "two") were corrected.
-- Extreme outliers (e.g., quantity = 1000) were removed.
+Only orders with order status `Completed` are included in completed revenue.
 
-### Unit Price
+```text
+Total revenue = sum of total_amount for completed orders
+```
 
-The **Products** table was treated as the source of truth.
+### Revenue by Category
 
-- Incorrect or negative prices were corrected.
-- Comma-formatted values (e.g., `1,299`) were converted into numeric values.
-- Corresponding values in the Orders table were updated accordingly.
+Revenue is grouped by product category for completed orders.
 
----
+### Revenue by City
 
-# Calculated Fields
+Revenue is grouped by city for completed orders.
 
-The following calculated fields were added:
+### Number of Orders by Payment Method
 
-| Metric | Formula |
-|---------|---------|
-| Total Revenue | Quantity × Unit Price |
-| Estimated Cost | Quantity × Cost Price |
-| Gross Profit | Total Revenue − Estimated Cost |
-| Gross Profit (%) | (Gross Profit ÷ Total Revenue) × 100 |
+The program counts how many cleaned orders used each payment method.
 
----
+### Top 3 Customers by Total Spend
 
-# Pivot Table Analysis
+The program adds the total completed order amount for each customer and shows the top 3 customers.
 
-## 1. Revenue Performance
+### Product with Highest Quantity Sold
 
-### Which product categories generate the most revenue?
+The program adds quantity sold for each product and returns the product with the highest total quantity.
 
-Furniture generated the highest revenue (**₹476,889**), followed by Electronics (**₹131,092**).
+### Category with Highest Revenue
 
-### Which categories are the most profitable?
+The program compares category revenue and returns the category with the highest revenue.
 
-All categories generated positive profits except **Office Supplies**, which incurred a loss of **₹9,346** despite generating positive revenue.
+### Count of Rejected Records by Rejection Reason
 
-| Category | Gross Profit |
-|-----------|-------------:|
-| Furniture | ₹163,739 |
-| Electronics | ₹56,282 |
-| Office Supplies | -₹9,346 |
+The program counts each rejection reason separately, even when one row has multiple rejection reasons.
 
-This indicates a pricing or cost issue within the Office Supplies category.
+## Sample Output
 
----
+After running the program, the terminal output should look similar to this:
 
-### Which regions generate the highest revenue?
-
-| Region | Revenue |
-|---------|--------:|
-| South | ₹359,521 |
-| West | ₹258,321 |
-
-Together, South and West contribute approximately **84% of total revenue**, making them the primary revenue-generating regions.
-
----
-
-### How does revenue change month by month?
-
-- **Highest:** April (₹137,313)
-- Followed by July and May
-- **Lowest:** February (₹38,200)
-
-This indicates strong seasonality in sales.
-
----
-
-## 2. Customer Behaviour
-
-### Which customer segment is the most valuable?
-
-| Segment | Revenue |
-|----------|--------:|
-| Standard | ₹315,978 |
-| Enterprise | ₹251,429 |
-| Premium | ₹163,962 |
-
-The Standard segment contributes the highest revenue.
-
----
-
-### Who are the top customers?
-
-| Customer | Revenue |
-|-----------|--------:|
-| Aniket Roy | ₹112,222 |
-| Ritika Choudhury | ₹96,493 |
-
-Together, these two customers contribute approximately **29% of total revenue**, indicating customer concentration risk.
-
----
-
-### Which cities have the highest average order value?
-
-| City | Average Order Value |
-|------|--------------------:|
-| Hyderabad | ₹10,519 |
-| Kolkata | ₹10,511 |
-
-These cities spend nearly twice the overall average order value of **₹5,541**.
-
----
-
-### Which payment methods are most popular?
-
-| Payment Method | Orders |
-|----------------|-------:|
-| Net Banking | 29 |
-| UPI | 26 |
-| Credit Card | 26 |
-
-Net Banking is the most frequently used payment method, although customer preferences are relatively balanced.
-
----
-
-## 3. Operational Performance
-
-### How healthy is order fulfilment?
-
-- Completed Orders: **89**
-- Cancelled Orders: **10**
-
-Approximately **90%** of resolved orders were successfully completed.
-
----
-
-### What is the impact of order cancellations?
-
-Cancelled orders resulted in approximately **₹56,921** in lost revenue, representing around **8% of booked sales**.
-
-Reducing cancellations could significantly improve business performance.
-
----
-
-# Dashboard Overview
-
-| Dashboard Component | Chart Type | Key Insight |
-|--------------------|------------|-------------|
-| Revenue by Category | Bar Chart | Furniture generates the highest revenue. |
-| Revenue by Region | Bar Chart | South contributes the highest regional revenue. |
-| Monthly Revenue Trend | Line Chart | April recorded the highest monthly revenue. |
-| Order Status Distribution | Pie Chart | Completed orders account for approximately 70% of all orders. |
-| Top 10 Customers | Bar Chart | Aniket Roy and Ritika Choudhury are the highest revenue-generating customers. |
-| Payment Method Distribution | Bar Chart | Net Banking is the most frequently used payment method. |
-
----
-
-# Business Insights
-
-## 1. Revenue Concentration
-
-Furniture contributes approximately **65% of total revenue**, while the South and West regions together account for approximately **84%**.
-
-Although this is currently a strength, it also creates a dependency risk.
-
----
-
-## 2. Revenue Does Not Always Mean Profit
-
-Office Supplies generated positive revenue but recorded a loss of **₹9,346**.
-
-This suggests that pricing, discounts, or procurement costs should be reviewed.
-
----
-
-## 3. Customer Concentration Risk
-
-The top two customers contribute approximately **29% of total revenue**.
-
-Losing either customer would have a significant impact on overall sales.
-
----
-
-## 4. Regional Spending Differences
-
-Customers in Hyderabad and Kolkata spend nearly twice the average order value, whereas Delhi records one of the lowest average order values (₹2,191).
-
-This highlights opportunities for targeted regional marketing strategies.
-
----
-
-## 5. Revenue Loss Due to Cancellations
-
-Cancelled orders resulted in approximately **₹56,921** in lost revenue (around **8% of booked sales**).
-
-Reducing cancellations would directly improve overall revenue.
-
----
-
-## 6. Seasonal Sales Pattern
-
-Revenue peaks in **April (₹137,313)** and reaches its lowest point in **February (₹38,200)**, representing a difference of more than **3.5×**.
-
-Seasonal planning and promotional campaigns should account for this trend.
-
----
-
-## 7. Payment Method Preferences
-
-No single payment method dominates customer transactions.
-
-Net Banking leads with **29 orders**, while UPI and Credit Card closely follow with **26 orders each**, indicating diverse customer payment preferences.
-
----
-
-# Conclusion
-
-The datasets were successfully cleaned by removing inconsistencies, correcting invalid values, standardizing formats, and validating relationships across all three tables.
-
-Using Pivot Tables, Pivot Charts, calculated fields, and dashboard visualizations, key business metrics relating to revenue, profitability, customer behavior, and operational performance were analyzed.
-
-The analysis highlights strong revenue concentration, identifies profitability concerns within Office Supplies, reveals customer concentration risk, and uncovers seasonal sales trends. These findings provide actionable insights that can support data-driven business decisions and improve future operational performance.
+```text
+-------------------------------------------------
+Starting Python data processing pipeline
+-------------------------------------------------
+1: Loading data
+Raw order records loaded: 60
+Product records loaded: 10
+-------------------------------------------------
+2: Cleaning and validating orders
+Cleaned records: 45
+Rejected records: 15
+-------------------------------------------------
+3: Creating business summary
+Business summary created
+-------------------------------------------------
+4: Saving output files
+Cleaned orders saved to outputs/cleaned_orders.csv
+Rejected records saved to outputs/rejected_records.csv
+Summary report saved to outputs/summary_report.txt
+-------------------------------------------------
+Pipeline finished successfully.
+```
+
+The exact cleaned and rejected counts may be different depending on the final dataset.
+
+## Screenshots
+
+Screenshots are placed inside:
+
+```text
+outputs/screenshots/
+```
+
+## Key Business Insights
+
+The summary report includes at least three business insights. Example insights include:
+
+1. The category with the highest revenue shows which product group is most valuable to the business.
+2. The product with the highest quantity sold shows which product has the highest demand.
+3. The number of rejected records shows the quality level of the raw order data.
+4. Revenue by city helps identify strong business locations.
+5. Payment method counts help understand customer payment preferences.
+
+## Assumptions Made
+
+The following assumptions were made:
+
+1. The correct date format is `YYYY-MM-DD`.
+2. Quantity must be greater than 0.
+3. Product IDs must exist in `product_master.csv`.
+4. Unit price in raw orders must match the standard price in `product_master.csv`.
+5. Only completed orders are used for revenue calculations.
+6. Cancelled, pending, shipped, returned, and delivered orders are kept as valid if all data fields are correct, but they are not counted in completed revenue unless the status is `Completed`.
+7. Duplicate order IDs are rejected after the first occurrence.
+8. Missing customer name and missing city make a record invalid.
+9. The project uses simple business rules for learning purposes.
+10. The program is designed for small coursework datasets and does not use pandas.
