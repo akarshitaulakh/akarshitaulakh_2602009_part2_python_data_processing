@@ -1,0 +1,23 @@
+order_id,customer_id,customer_name,city,product_id,product_name,category,quantity,unit_price,total_amount,order_status,payment_method,order_date,rejection_reasons
+ORD1003,C003,,Bengaluru,P003,Usb-C Cable,Accessories,4,199.00,0.00,Pending,Credit Card,2024-02-07,Missing customer name
+ORD1004,C004,Anjali Singh,Pune,P004,Laptop Stand,Accessories,2,899.00,0.00,Returned,Cash On Delivery,31/02/2024,Invalid date format
+ORD1007,C007,Arjun Kumar,Chennai,P009,Bluetooth Headphones,Electronics,4,1999.00,0.00,Completed,Upi,2024-03-07,Unit price mismatch
+ORD1008,C008,Neha Joshi,,P008,Travel Backpack,Lifestyle,3,1499.00,0.00,Pending,Credit Card,2024-07-04,Missing city
+ORD1010,C010,Divya Verma,Jaipur,P010,Led Desk Lamp,Home,0,799.00,0.00,Cancelled,Cash On Delivery,2024-02-13,Invalid quantity
+ORD1011,C011,Rohan Mishra,Bangalore,P011,Ceramic Coffee Mug,Home,1,299.00,0.00,Returned,Upi,2024-11-20,Unknown city
+ORD1015,C015,Sanjay Tiwari,Kanpur,P003,Usb-C Cable,Accessories,3,199.00,0.00,shippd,Upi,2024-06-07,Invalid order status
+ORD1018,C018,Sunita Pillai,Hyderabad,P006,Gel Pen Set,Stationery,3,249.00,0.00,Returned,bitcoin,2024-11-11,Invalid payment method
+ORD1019,C019,Tarun Bose,Banglore,P007,Steel Water Bottle,Lifestyle,1,399.00,0.00,Shipped,Credit Card,2024-06-13,Unknown city
+ORD1021,C001,Aayush Sharma,Delhi,P009,Bluetooth Headphones,Electronics,-2,2499.00,0.00,Shipped,Net Banking,2024-07-21,Invalid quantity
+ORD1031,C011,Rohan Mishra,Bombay,P007,Steel Water Bottle,Lifestyle,4,399.00,0.00,Pending,Upi,2024-09-25,Unknown city
+ORD1036,C016,Rina Das,Kolkata,P001,Wireless Mouse,Electronics,3,650.00,0.00,Shipped,Credit Card,2024-04-19,Unit price mismatch
+ORD1038,C018,,Hyderabad,P002,Mechanical Keyboard,Electronics,5,1299.00,0.00,Shipped,Debit Card,2024-11-16,Missing customer name
+ORD1040,C020,Lalita Sharma,Jaipur,P004,Laptop Stand,Accessories,5,899.00,0.00,Cancelled,Debit Card,"March 5, 2024",Invalid date format
+ORD1042,C002,Priya Patel,Mumbai,P006,Gel Pen Set,Stationery,0,249.00,0.00,Cancelled,Cash On Delivery,2024-08-04,Invalid quantity
+ORD1045,C005,Vikram Mehta,,P009,Bluetooth Headphones,Electronics,1,2499.00,0.00,Pending,Credit Card,2024-04-03,Missing city
+ORD1049,C009,Karthik Nair,Kochi,P001,Wireless Mouse,Electronics,4,599.00,0.00,unknown,Debit Card,2024-02-04,Invalid order status
+ORD1051,C011,Rohan Mishra,Lucknow,P003,Usb-C Cable,Accessories,-1,199.00,0.00,Pending,Credit Card,2024-07-24,Invalid quantity
+ORD1053,C013,Amit Desai,Surat,P005,Spiral Notebook,Stationery,5,149.00,0.00,Cancelled,gold coins,2024-07-06,Invalid payment method
+ORD1056,C016,Rina Das,Kolkata,P008,Travel Backpack,Lifestyle,1,1499.00,0.00,Pending,Debit Card,2024/13/01,Invalid date format
+ORD1005,C005,Vikram Mehta,Ahmedabad,P005,Spiral Notebook,Stationery,1,149.00,0.00,Returned,Net Banking,2024-04-15,Duplicate order ID
+ORD1023,C003,Rahul Gupta,Bengaluru,P003,Usb-C Cable,Accessories,2,199.00,0.00,Returned,Upi,2024-12-19,Duplicate order ID

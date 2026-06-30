@@ -1,0 +1,63 @@
+order_id,customer_id,customer_name,city,product_id,quantity,unit_price,order_status,payment_method,order_date
+ORD1001,C001,Aayush Sharma,Delhi,P001,1,599.00,Pending,UPI,2024-04-08
+ORD1002,C002,Priya Patel,Mumbai,P002,2,1299.00,Pending,Cash on Delivery,2024-02-19
+ORD1003,C003,,Bengaluru,P003,4,199.00,Pending,Credit Card,2024-02-07
+ORD1004,C004,Anjali Singh,Pune,P004,2,899.00,Returned,Cash on Delivery,31/02/2024
+ORD1005,C005,Vikram Mehta,Ahmedabad,P005,2,149.00,Returned,Net Banking,2024-04-15
+ORD1006,C006,Sneha Reddy,Hyderabad,P006,5,249.00,Completed,Credit Card,2024-03-23
+ORD1007,C007,Arjun Kumar,Chennai,P009,4,1999.00,Completed,UPI,2024-03-07
+ORD1008,C008,Neha Joshi,,P008,3,1499.00,Pending,Credit Card,2024-07-04
+ORD1009,C009,Karthik Nair,Kochi,P009,3,2499.00,Completed,Cash on Delivery,2024-05-26
+ORD1010,C010,Divya Verma,Jaipur,P010,0,799.00,Cancelled,Cash on Delivery,2024-02-13
+ORD1011,C011,Rohan Mishra,Bangalore,P011,1,299.00,Returned,UPI,2024-11-20
+ORD1012,C012,Pooja Iyer,Chennai,P012,3,1199.00,Returned,Debit Card,2024-12-03
+ORD1013,C013,Amit Desai,  Delhi  ,P001,1,599.00,Shipped,UPI,2024-02-28
+ORD1014,C014,Kavitha Menon,Kochi,P002,2,1299.00,Pending,Net Banking,2024-05-15
+ORD1015,C015,Sanjay Tiwari,Kanpur,P003,3,199.00,Shippd,UPI,2024-06-07
+ORD1016,C016,rahul gupta,Kolkata,P004,3,899.00,Pending,Cash on Delivery,2024-11-06
+ORD1017,C017,Manish Agarwal,Delhi,P005,5,149.00,Shipped,Debit Card,2024-08-13
+ORD1018,C018,Sunita Pillai,Hyderabad,P006,3,249.00,Returned,Bitcoin,2024-11-11
+ORD1019,C019,Tarun Bose,Banglore,P007,1,399.00,Shipped,Credit Card,2024-06-13
+ORD1020,C020,Lalita Sharma,Jaipur,P008,3,1499.00,Pending,Debit Card,2024-10-23
+ORD1021,C001,Aayush Sharma,Delhi,P009,-2,2499.00,Shipped,Net Banking,2024-07-21
+ORD1022,C002,Priya Patel,Mumbai,P010,4,799.00,Shipped,UPI,2024-03-08
+ORD1023,C003,Rahul Gupta,Bengaluru,P011,5,299.00,Returned,UPI,2024-12-19
+ORD1024,C004,Anjali Singh,Pune,P012,4,1199.00,Returned,Net Banking,2024-06-08
+ORD1025,C005,Vikram Mehta,Ahmedabad,P001,2,599.00,Returned,Net Banking,2024-02-25
+ORD1026,C006, Sneha Reddy ,Hyderabad,P002,1,1299.00,Pending,Debit Card,2024-11-06
+ORD1027,C007,Arjun Kumar,Chennai,P003,4,199.00,Returned,Credit Card,2024-07-13
+ORD1028,C008,Neha Joshi,Pune,P004,5,899.00,Cancelled,Cash on Delivery,2024-05-18
+ORD1029,C009,Karthik Nair,chennai,P005,1,149.00,Pending,Cash on Delivery,2024-05-25
+ORD1030,C010,Divya Verma,Jaipur,P006,3,249.00,Pending,UPI,2024-07-06
+ORD1031,C011,Rohan Mishra,Bombay,P007,4,399.00,Pending,UPI,2024-09-25
+ORD1032,C012,Pooja Iyer,Chennai,P008,2,1499.00,Returned,Credit Card,2024-11-10
+ORD1033,C013,Amit Desai,Surat,P009,5,2499.00,Returned,Debit Card,2024-03-12
+ORD1034,C014,POOJA IYER,Kochi,P010,2,799.00,Returned,Cash on Delivery,2024-01-20
+ORD1035,C015,Sanjay Tiwari,Kanpur,P011,3,299.00,Cancelled,Credit Card,2024-02-12
+ORD1036,C016,Rina Das,Kolkata,P001,3,650.00,Shipped,Credit Card,2024-04-19
+ORD1037,C017,Manish Agarwal,Delhi,P001,1,599.00,Pending,Net Banking,2024-02-25
+ORD1038,C018,,Hyderabad,P002,5,1299.00,Shipped,Debit Card,2024-11-16
+ORD1039,C019,Tarun Bose,Kolkata,P003,5,199.00,Shipped,UPI,2024-09-28
+ORD1040,C020,Lalita Sharma,Jaipur,P004,5,899.00,Cancelled,Debit Card,"March 5, 2024"
+ORD1041,C001,Aayush Sharma,Delhi,P005,2,149.00,Completed,Net Banking,2024-11-21
+ORD1042,C002,Priya Patel,Mumbai,P006,0,249.00,Cancelled,Cash on Delivery,2024-08-04
+ORD1043,C003,Rahul Gupta,Bengaluru,P007,2,399.00,Shipped,Credit Card,2024-06-01
+ORD1044,C004,Anjali Singh,Pune,P008,5,1499.00,Returned,Debit Card,2024-10-08
+ORD1045,C005,Vikram Mehta,,P009,1,2499.00,Pending,Credit Card,2024-04-03
+ORD1046,C006,Sneha Reddy,Hyderabad,P010,1,799.00,Completed,Credit Card,2024-09-08
+ORD1047,C007,Arjun Kumar,Chennai,P011,3,299.00,Cancelled,Debit Card,2024-09-05
+ORD1048,C008,Neha Joshi,Pune,P012,5,1199.00,Returned,Net Banking,2024-04-26
+ORD1049,C009,Karthik Nair,Kochi,P001,4,599.00,Unknown,Debit Card,2024-02-04
+ORD1050,C010,Divya Verma,Jaipur,P002,4,1299.00,Completed,Net Banking,2024-07-15
+ORD1051,C011,Rohan Mishra,Lucknow,P003,-1,199.00,Pending,Credit Card,2024-07-24
+ORD1052,C012,Pooja Iyer,Chennai,P004,3,899.00,Pending,Debit Card,2024-04-07
+ORD1053,C013,Amit Desai,Surat,P005,5,149.00,Cancelled,Gold Coins,2024-07-06
+ORD1054,C014,Kavitha Menon,Kochi,P006,3,249.00,Cancelled,Debit Card,2024-02-15
+ORD1055,C015,Sanjay Tiwari,Kanpur,P007,5,399.00,Pending,Credit Card,2024-11-18
+ORD1056,C016,Rina Das,Kolkata,P008,1,1499.00,Pending,Debit Card,2024/13/01
+ORD1057,C017,Manish Agarwal,Delhi,P009,4,2499.00,Cancelled,Debit Card,2024-07-02
+ORD1058,C018,Sunita Pillai,Hyderabad,P010,2,799.00,Cancelled,Credit Card,2024-07-09
+ORD1059,C019,Tarun Bose,Kolkata,P011,4,299.00,Completed,Net Banking,2024-12-24
+ORD1060,C020,Lalita Sharma,Jaipur,P012,5,1199.00,Cancelled,Debit Card,2024-04-10
+ORD1005,C005,Vikram Mehta,Ahmedabad,P005,1,149.00,Returned,Net Banking,2024-04-15
+ORD1023,C003,Rahul Gupta,Bengaluru,P003,2,199.00,Returned,UPI,2024-12-19

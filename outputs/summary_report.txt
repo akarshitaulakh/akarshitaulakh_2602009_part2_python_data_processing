@@ -1,0 +1,61 @@
+BUSINESS ORDER DATA SUMMARY REPORT
+==================================
+
+Total raw records: 62
+Total cleaned records: 40
+Total rejected records: 22
+Total revenue from completed orders: 16231.00
+
+Revenue by Category
+-------------------
+Stationery: 1543.00
+Electronics: 12693.00
+Home: 1995.00
+
+Revenue by City
+---------------
+Hyderabad: 2044.00
+Kochi: 7497.00
+Delhi: 298.00
+Jaipur: 5196.00
+Kolkata: 1196.00
+
+Number of Orders by Payment Method
+----------------------------------
+Upi: 6
+Cash On Delivery: 6
+Net Banking: 9
+Credit Card: 8
+Debit Card: 11
+
+Top 3 Customers by Total Spend
+------------------------------
+Karthik Nair: 7497.00
+Divya Verma: 5196.00
+Sneha Reddy: 2044.00
+
+Product with Highest Quantity Sold
+----------------------------------
+20000Mah Power Bank: 17 units
+
+Category with Highest Revenue
+-----------------------------
+Electronics: 12693.00
+
+Count of Rejected Records by Rejection Reason
+---------------------------------------------
+Missing customer name: 2
+Invalid date format: 3
+Unit price mismatch: 2
+Missing city: 2
+Invalid quantity: 4
+Unknown city: 3
+Invalid order status: 2
+Invalid payment method: 2
+Duplicate order ID: 2
+
+Business Insights
+-----------------
+- The category with the highest revenue is Electronics with revenue of 12693.00.
+- The product with the highest quantity sold is 20000Mah Power Bank with 17 units sold.
+- 22 out of 62 raw records were rejected because of data quality issues.

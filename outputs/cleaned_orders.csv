@@ -1,0 +1,41 @@
+order_id,customer_id,customer_name,city,product_id,product_name,category,quantity,unit_price,total_amount,order_status,payment_method,order_date
+ORD1001,C001,Aayush Sharma,Delhi,P001,Wireless Mouse,Electronics,1,599.00,599.00,Pending,Upi,2024-04-08
+ORD1002,C002,Priya Patel,Mumbai,P002,Mechanical Keyboard,Electronics,2,1299.00,2598.00,Pending,Cash On Delivery,2024-02-19
+ORD1005,C005,Vikram Mehta,Ahmedabad,P005,Spiral Notebook,Stationery,2,149.00,298.00,Returned,Net Banking,2024-04-15
+ORD1006,C006,Sneha Reddy,Hyderabad,P006,Gel Pen Set,Stationery,5,249.00,1245.00,Completed,Credit Card,2024-03-23
+ORD1009,C009,Karthik Nair,Kochi,P009,Bluetooth Headphones,Electronics,3,2499.00,7497.00,Completed,Cash On Delivery,2024-05-26
+ORD1012,C012,Pooja Iyer,Chennai,P012,20000Mah Power Bank,Electronics,3,1199.00,3597.00,Returned,Debit Card,2024-12-03
+ORD1013,C013,Amit Desai,Delhi,P001,Wireless Mouse,Electronics,1,599.00,599.00,Shipped,Upi,2024-02-28
+ORD1014,C014,Kavitha Menon,Kochi,P002,Mechanical Keyboard,Electronics,2,1299.00,2598.00,Pending,Net Banking,2024-05-15
+ORD1016,C016,Rahul Gupta,Kolkata,P004,Laptop Stand,Accessories,3,899.00,2697.00,Pending,Cash On Delivery,2024-11-06
+ORD1017,C017,Manish Agarwal,Delhi,P005,Spiral Notebook,Stationery,5,149.00,745.00,Shipped,Debit Card,2024-08-13
+ORD1020,C020,Lalita Sharma,Jaipur,P008,Travel Backpack,Lifestyle,3,1499.00,4497.00,Pending,Debit Card,2024-10-23
+ORD1022,C002,Priya Patel,Mumbai,P010,Led Desk Lamp,Home,4,799.00,3196.00,Shipped,Upi,2024-03-08
+ORD1023,C003,Rahul Gupta,Bengaluru,P011,Ceramic Coffee Mug,Home,5,299.00,1495.00,Returned,Upi,2024-12-19
+ORD1024,C004,Anjali Singh,Pune,P012,20000Mah Power Bank,Electronics,4,1199.00,4796.00,Returned,Net Banking,2024-06-08
+ORD1025,C005,Vikram Mehta,Ahmedabad,P001,Wireless Mouse,Electronics,2,599.00,1198.00,Returned,Net Banking,2024-02-25
+ORD1026,C006,Sneha Reddy,Hyderabad,P002,Mechanical Keyboard,Electronics,1,1299.00,1299.00,Pending,Debit Card,2024-11-06
+ORD1027,C007,Arjun Kumar,Chennai,P003,Usb-C Cable,Accessories,4,199.00,796.00,Returned,Credit Card,2024-07-13
+ORD1028,C008,Neha Joshi,Pune,P004,Laptop Stand,Accessories,5,899.00,4495.00,Cancelled,Cash On Delivery,2024-05-18
+ORD1029,C009,Karthik Nair,Chennai,P005,Spiral Notebook,Stationery,1,149.00,149.00,Pending,Cash On Delivery,2024-05-25
+ORD1030,C010,Divya Verma,Jaipur,P006,Gel Pen Set,Stationery,3,249.00,747.00,Pending,Upi,2024-07-06
+ORD1032,C012,Pooja Iyer,Chennai,P008,Travel Backpack,Lifestyle,2,1499.00,2998.00,Returned,Credit Card,2024-11-10
+ORD1033,C013,Amit Desai,Surat,P009,Bluetooth Headphones,Electronics,5,2499.00,12495.00,Returned,Debit Card,2024-03-12
+ORD1034,C014,Pooja Iyer,Kochi,P010,Led Desk Lamp,Home,2,799.00,1598.00,Returned,Cash On Delivery,2024-01-20
+ORD1035,C015,Sanjay Tiwari,Kanpur,P011,Ceramic Coffee Mug,Home,3,299.00,897.00,Cancelled,Credit Card,2024-02-12
+ORD1037,C017,Manish Agarwal,Delhi,P001,Wireless Mouse,Electronics,1,599.00,599.00,Pending,Net Banking,2024-02-25
+ORD1039,C019,Tarun Bose,Kolkata,P003,Usb-C Cable,Accessories,5,199.00,995.00,Shipped,Upi,2024-09-28
+ORD1041,C001,Aayush Sharma,Delhi,P005,Spiral Notebook,Stationery,2,149.00,298.00,Completed,Net Banking,2024-11-21
+ORD1043,C003,Rahul Gupta,Bengaluru,P007,Steel Water Bottle,Lifestyle,2,399.00,798.00,Shipped,Credit Card,2024-06-01
+ORD1044,C004,Anjali Singh,Pune,P008,Travel Backpack,Lifestyle,5,1499.00,7495.00,Returned,Debit Card,2024-10-08
+ORD1046,C006,Sneha Reddy,Hyderabad,P010,Led Desk Lamp,Home,1,799.00,799.00,Completed,Credit Card,2024-09-08
+ORD1047,C007,Arjun Kumar,Chennai,P011,Ceramic Coffee Mug,Home,3,299.00,897.00,Cancelled,Debit Card,2024-09-05
+ORD1048,C008,Neha Joshi,Pune,P012,20000Mah Power Bank,Electronics,5,1199.00,5995.00,Returned,Net Banking,2024-04-26
+ORD1050,C010,Divya Verma,Jaipur,P002,Mechanical Keyboard,Electronics,4,1299.00,5196.00,Completed,Net Banking,2024-07-15
+ORD1052,C012,Pooja Iyer,Chennai,P004,Laptop Stand,Accessories,3,899.00,2697.00,Pending,Debit Card,2024-04-07
+ORD1054,C014,Kavitha Menon,Kochi,P006,Gel Pen Set,Stationery,3,249.00,747.00,Cancelled,Debit Card,2024-02-15
+ORD1055,C015,Sanjay Tiwari,Kanpur,P007,Steel Water Bottle,Lifestyle,5,399.00,1995.00,Pending,Credit Card,2024-11-18
+ORD1057,C017,Manish Agarwal,Delhi,P009,Bluetooth Headphones,Electronics,4,2499.00,9996.00,Cancelled,Debit Card,2024-07-02
+ORD1058,C018,Sunita Pillai,Hyderabad,P010,Led Desk Lamp,Home,2,799.00,1598.00,Cancelled,Credit Card,2024-07-09
+ORD1059,C019,Tarun Bose,Kolkata,P011,Ceramic Coffee Mug,Home,4,299.00,1196.00,Completed,Net Banking,2024-12-24
+ORD1060,C020,Lalita Sharma,Jaipur,P012,20000Mah Power Bank,Electronics,5,1199.00,5995.00,Cancelled,Debit Card,2024-04-10

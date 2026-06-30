@@ -1,0 +1,13 @@
+product_id,product_name,category,standard_price
+P001,Wireless Mouse,Electronics,599.00
+P002,Mechanical Keyboard,Electronics,1299.00
+P003,USB-C Cable,Accessories,199.00
+P004,Laptop Stand,Accessories,899.00
+P005,Spiral Notebook,Stationery,149.00
+P006,Gel Pen Set,Stationery,249.00
+P007,Steel Water Bottle,Lifestyle,399.00
+P008,Travel Backpack,Lifestyle,1499.00
+P009,Bluetooth Headphones,Electronics,2499.00
+P010,LED Desk Lamp,Home,799.00
+P011,Ceramic Coffee Mug,Home,299.00
+P012,20000mAh Power Bank,Electronics,1199.00
